@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecos de Cultura - Jogo Educativo</title>
+    <!-- >>> MODIFICAÇÃO: Atualizado Comentário pro Padrão HTML para não vazar na tela <<< -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container">
+        
+        <div id="ui-layer">
+            <!-- Novo Botão de Tutorial flutuante no topo direito -->
+            <button id="help-btn" class="btn">?</button>
+            <div id="help-modal" class="hidden">
+                <div class="modal-content">
+                    <h3>COMO FUNCIONA O JOGO?</h3>
+                    <p>🕹️ <strong>Controles:</strong> Movimentação pelas [Setas ou WASD]. Pule com [Espaço]. Pressione a tecla p/ frente DUAS VEZES pra ativar o Dash. Clique do Botão <u>ESQUERDO do Mouse</u> em cima do chefe pra bater com a espada de vento ("Corpo a Corpo").</p>
+                    <p>🎓 <strong>Regras do Quiz:</strong> Você tem exatos 10s para pensar nas respostas Históricas.</p>
+                    <p>🎭 <strong>Humor do Chefe:</strong> Se errar qlqr pergunta, ele te acha um fracote mas fica <b>FELIZ!</b> Se você acertar as 3 respostas, você ofende o orgulho dele, que vira o bicho <b>COM RAIVA</b> e tentará lutar com muito mais agressividade nos padrões de bala!</p>
+                    <button id="close-help-btn" class="btn">ENTENDIDO</button>
+                </div>
+            </div>
+
+            <div id="start-screen" class="screen active">
+                <h1 class="game-title">ECOS DE CULTURA</h1>
+                <p>Selecione a Dificuldade (Muda Velocidade do Boss e Vida TUDO):</p>
+                <div class="diff-buttons">
+                    <button class="btn btn-diff" data-diff="easy">Fácil</button>
+                    <button class="btn btn-diff" data-diff="medium">Médio (2x tiros)</button>
+                    <button class="btn btn-diff" data-diff="hard">Difícil</button>
+                </div>
+            </div>
+
+            <div id="quiz-screen" class="screen hidden">
+                <div class="quiz-box">
+                    <h2 id="quiz-region-title">Região: China</h2>
+                    <h3 id="quiz-counter">Pergunta 1/3</h3>
+                    <div id="quiz-timer-bar">Tempo restante: <span id="quiz-time-number">10</span>s</div>
+                    <p id="quiz-question">Texto da Pergunta?</p>
+                    <div id="quiz-options" class="options-grid"></div>
+                </div>
+            </div>
+
+            <div id="quiz-feedback" class="hidden">
+                <span id="quiz-icon-feedback">✔️</span>
+            </div>
+
+            <div id="boss-warn-screen" class="screen hidden">
+                <h2>CUIDADO!</h2>
+                <h3 id="boss-warn-title" style="color: yellow; font-size: 2rem;">Texto padrao</h3>
+                <button id="boss-warn-btn" class="btn" style="margin-top:20px;">IR PARA O CONFRONTO FÍSICO</button>
+            </div>
+
+            <!-- >>> MODIFICAÇÃO: Retirado o player-hp e inserido o player-hearts <<< -->
+            <div id="hud" class="screen hidden">
+                <div class="player-stats">
+                    Vida: <div id="player-hearts" style="font-size: 1.5rem; letter-spacing: 3px;"></div>
+                </div>
+            </div>
+
+            <div id="game-over-screen" class="screen hidden">
+                <h2>VOCÊ FOI DERROTADO!</h2>
+                <button id="restart-btn" class="btn">Voltar na Região Atual</button>
+            </div>
+            
+            <!-- Vitoria foi dinamicamente alterada por JS pra acomodar difficuty -->
+            <div id="victory-screen" class="screen hidden" style="background-color:rgba(0,120,40, 0.9);">
+                <h2 id="victory-title">PARABÉNS!</h2>
+                <p id="victory-desc">Você compreendeu os ecos da cultura do Brasil, Egito e China!</p>
+                <button id="menu-btn" class="btn">Voltar ao Menu Principal</button>
+            </div>
+
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <script src="js/Difficulty.js"></script>
+    <script src="js/QuizData.js"></script>
+    <script src="js/Platform.js"></script>
+    <script src="js/Player.js"></script>
+    <script src="js/Boss.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
